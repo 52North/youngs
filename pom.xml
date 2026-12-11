@@ -95,6 +95,16 @@
 
     <profiles>
         <profile>
+            <!-- javadoc on JDK 9+ rejects "release 1.8"; JDK 8 javadoc does not know release at all -->
+            <id>jdk9plus</id>
+            <activation>
+                <jdk>[9,)</jdk>
+            </activation>
+            <properties>
+                <maven.compiler.release>8</maven.compiler.release>
+            </properties>
+        </profile>
+        <profile>
             <id>integration-test</id>
             <activation>
                 <activeByDefault>false</activeByDefault>
@@ -391,6 +401,11 @@
                 <artifactId>jaxb-api</artifactId>
                 <version>2.2.12-b140109.1041</version>
             </dependency>
+            <dependency>
+                <groupId>org.glassfish.jaxb</groupId>
+                <artifactId>jaxb-runtime</artifactId>
+                <version>2.3.2</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -631,6 +646,11 @@
             <groupId>jakarta.xml.bind</groupId>
             <artifactId>jakarta.xml.bind-api</artifactId>
             <version>2.3.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <scope>runtime</scope>
         </dependency>
         <dependency>
             <groupId>org.yaml</groupId>
